@@ -4,6 +4,8 @@
 
 *GM*:OnMapLogicInitialized(**Entity** controller, **string** mapName)
 
+### Arguments
+
 > **Entity** controller
 * The controller entity *map_logic_controller* that calls this hook.
 

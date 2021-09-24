@@ -4,6 +4,8 @@ This page is available in [English](How-to-use-MetaTarget)
 
 *GM*:OnMapLogicInitialized(**Entity** controller, **string** mapName)
 
+### Arguments
+
 > **Entity** controller
 * Энтить контроллера *map_logic_controller*, который вызывает этот хук.
 
