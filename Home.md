@@ -3,21 +3,21 @@
 
 # Introduction
 
-Движок имеет возможность добавлять оутпуты прямо на ходу через инпут **AddOutput**. Этой фичей активно пользовались мапперы мультиплеерных карт в таких играх, как Counter-Strike Source, Synergy, Obsidian Conflict и т.д. Я делал подобные карты для мода Obsidian Conflict в районе 2010 - 2012 годов. С помощью **AddOutput** можно было заниматся костыльным програмированием - создавать игровые режимы, экономику, инвентарь на игроках, особых нпс, специальные энтити. А ведь в то время еще даже не существоало vscript!
+The engine has the feature to add outputs in runtime via the **AddOutput** input. This feature was actively used by mappers of multiplayer maps in games such as Counter-Strike: Source, Synergy, Obsidian Conflict, etc. I made similar maps for the Obsidian Conflict mod in the period of 2010-2012. With the help of **AddOutput**, it was possible to "programming" - to create gamemodes, economy, inventory on players, special NPCs, special entities. But at that time, VScript didn't even exist yet!
 
-Эта система хоть и гибкая, но очень неудобная и громоздкая. То что описано выше было невероятным безумием из миллиона энтитей в Hammer, похожее на прародитель *Blueprints From Hell*. Но даже сейчас, чтобы сделать простешую логику лифта с кнопками, приходится создавать несколько логических эниттей, а потом все это связывать. Чтобы исправить какую-либо логическую ошибку, приходится полностью перекомпилировать карту.
+Although this system is flexible, it is very inconvenient and cumbersome. What is described above was an incredible madness of a million entities in **Hammer**, similar to the progenitor of *Blueprints From Hell*. But even now, to make a simple elevator logic with buttons, you have to create several logical entities, and then link it all together. To fix any logical error, you have to completely recompile the map.
 
-В какой-то момент мне это надоело, я решил удалить всю логику из Hammer и перенести ее в Lua, чтобы нам не пришлось ради одной кнопки переделывать всю карту. Или еще один отстойны вариант - создавать собсвенную скриптовую энтить кнопки/двери/лифта.
+At some point, I got tired of this, I decided to remove all the logic from **Hammer** and move it to Lua, so that we wouldn't have to recompile the map for the one button. Or another lame option is to create your own scripted entity of buttons/doors/elevators.
 
-# Основные сведения
+# Basic knowledge
 
 **Map Logic Controller** (short `MapLogic`) allows you to setup the Inputs/Outputs logic on map from Lua.
 If you don't understand what I'm talking about, please refer to the official documentation [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs).
 
-Контроллер использует **AddOutput** для добавления новых оутпутов энтитям:
+The controller uses **AddOutput** to add new outputs to entities:
 https://developer.valvesoftware.com/wiki/AddOutput
 
-Чтобы ловить эти оутпуты на Lua стороне, контроллер использует метод `ENTITY:AcceptInput`:
+To catch these outputs in Lua, the controller uses the method `ENTITY:AcceptInput`:
 https://wiki.facepunch.com/gmod/ENTITY:AcceptInput
 
 The controller is a server-side *point* entity, which makes it possible to create outputs in Lua scripts for map entities.
@@ -41,22 +41,21 @@ Additionally don't miss:
 
 * Console variable `map_logic_override ""` - Overrides map name for which the controller will initialize the logic. This way, you can make several presets for one map. The value of the variable is not saved, so you need to set it when the server starts in `autoexec.cfg` or `server.cfg`.
 
-# Несколько простых правил
+# A few simple rules
 
-- **Не создавайте контроллер слишком часто.** Каждая инициализация логики добавляет оутпуты для нового контроллера. Оутпуты нельзя удалить, это не предусмотрено движком. Если контроллер удален, то оутпуты взываются в пустоту - в этом нет ничего плохого, но я не знаю как себя поведет движок если оутпутов станет сотни или тысячи.
+- **Do not create the controller too often.** Each logic initialization adds outputs for a new controller. Outputs cannot be deleted, this is not provided by the engine. If the controller is removed, then the outputs fires into the void - there is nothing wrong with that, but I do not know how the engine will behave if there are hundreds or thousands of outputs.
 
-- **Не создавайте несколько контроллеров одновременно.** В любом случае код написан так что будет работать только один из них, однако вызывать будет первый, а функции будут перезаписаны последним, я не могу предсказать как это себя может повести.
+- **Do not create multiple controllers at the same time.** In any case, the code is written so that only one of them will work, but the first one will be called, and the functions will be overwritten by the last one, I can't predict how this may behave.
 
-- Контроллер создается при старте карты в хуке `InitPostEntity` под названием `MapLogicSpawn`, вам не нужно его спавнить. Если вы хотите пересоздать контроллер, то сначала удалите старый, либо используйте консольную команду `map_logic_reset`.
+- The controller is created at the start of the map in the `InitPostEntity` hook with name `MapLogicSpawn`, you do not need to spawn it. If you want to recreate the controller, first delete the old one, or use the console command `map_logic_reset`.
 
-# Полезные советы для мапперов
+# Useful tips for mappers
 
-* Разблокируйте все двери лифтов в Hammer, чтобы не писать лишний код.
+* Unlock all elevator doors in **Hammer** to avoid writing extra code.
 
-* Звуки кнопок лифта удобней воспроизводить в Lua, так можно определить работает ли ваш скрипт.
+* The sounds of the elevator buttons are more convenient to play in Lua, so you can determine whether your script is working.
 
-* Замкните путь лифта из path_track в кольцо для быстрой перезагрузки скриптов.
-Repeat path tracks in the ring for hot reload.
+* Repeat the elevator path from *path_track* to the ring for autorefresh. Otherwise, your elevator may get stuck.
 
 # Security recommendations
 
