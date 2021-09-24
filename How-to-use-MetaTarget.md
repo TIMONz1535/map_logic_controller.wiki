@@ -1,5 +1,22 @@
 Эта страница доступна на [Русском](How-to-use-MetaTarget-RU)
-***
+
+# Hook
+
+*GM*:OnMapLogicInitialized(**Entity** controller, **string** mapName)
+
+> **Entity** controller
+* The controller entity *map_logic_controller* that calls this hook.
+
+> **string** mapName
+* The map name for which the controller is trying to initialize the logic.
+
+Use a unique name of the hook and file to avoid conflicts with other addons. It is best to enter part of your map name .
+
+Always check `mapName` to prevent your script create script errors on other maps.
+
+The `mapName` may differ from the actual current map name if you set the console variable `map_logic_override`.
+
+# Simple test
 
 Create a new script in the `autorun/server` folder, add the `OnMapLogicInitialized` hook.
 In fact, this code can be run from anywhere on the **server side**.
@@ -37,24 +54,15 @@ This example will print
 + Entity [1306][func_button]	just pressed	Entity [1292][func_button]
 ```
 
-Pressing the buttons directly from the code does not bring any benefit, it is done to show how the controller works.
+Pressing the buttons from the script is not useful, it is done to show how the controller works.
 
-> Use a unique name of the hook, it is best to enter part of your map name.
+`button1` and `button2` are **MetaTarget** objects, not entities.
+When we call a method, **MetaTarget** tries to call it on the entities that it contains, excluding numbers.
+A numeric key is getting an entity by its ordinal number.
 
-The `controller` argument is the controller entity *map_logic_controller* that calls this hook.
-`mapName` is the name of the map for which the controller is trying to initialize the logic.
+When we try to assign a new variable to **MetaTarget**, it perceives this as an attempt to create a new output.
+Therefore, the code is `button1.Onpress = function` actually creates an output for nested entities.
 
-> Always check the map name to prevent your code create script errors on other maps.
-
-> The `mapName` may differ from the actual current map name if you set the console variable `map_logic_override`.
-
-`button1` и `button2` это объекты **MetaTarget**, а не энтити.
-Когда мы вызываем какой-либо метод, **MetaTarget** пытается вызвать его на энтитях, которые он содержит.
-Исключение составляют числа, это получение энтити по ее порядковому номеру.
-
-Когда мы пытаемся присвоить новую переменную **MetaTarget**, он воспринимает это как попытку создать новый оутпут.
-Поэтому код `button1.OnPressed = function` на самом деле создает оутпут для вложенных энтитей.
-
-Метод `button1:Fire` говорит движку вызвать инпут, однако этот инпут будет вызван после окончания инициализации всей логики контроллера.
-Поэтому нам не важно находится ли он до или после объявления оутпутов.
-Пожалуйста, воздержитесь от `Entity:Input` - [Entity:Input method behavior](#possible-undefined-behavior).
+Method `button1:Fire` tells the engine to call an input, but this input will be called after the initialization.
+Therefore, it does not matter to us whether it is before or after the assignment of outputs.
+Please refrain from `Entity:Input` - [Entity:Input method behavior](#possibly-undefined-behavior).
