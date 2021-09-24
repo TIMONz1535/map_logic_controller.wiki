@@ -1,7 +1,7 @@
 Эта страница доступна на [Русском](Entity.Input-method-behavior-RU)
 ***
 
-I recommend using the `Entity:Fire` method in your code, instead of `Entity:Input`. Contrary to popular belief `Entity: Fire` also accepts the arguments **activator** and **caller**, and also has the argument **delay**, which is incredibly useful. The `Entity:Input` method fires the input instantly, before the controller creation is completed, this can lead to unpredictable behavior. However, the controller itself internally uses `Entity:Input` to add outputs via `Add Output`, this is done for compatibility, no more.
+I recommend using the `Entity:Fire` method in your code, instead of `Entity:Input`. Contrary to popular belief `Entity: Fire` also accepts the arguments **activator** and **caller**, and also has the argument **delay**, which is incredibly useful. The `Entity:Input` method fires the input instantly, before the controller initialization is completed, this can lead to unpredictable behavior. However, the controller itself internally uses `Entity:Input` to add outputs via `AddOutput`, this is done for compatibility, no more.
 
 ```lua
 local button = controller:GetMetaTarget("start_button_no")
@@ -17,7 +17,7 @@ button.OnPressed = function(ent, activator)
 end
 ```
 
-В примере выше инпут **Press** сработает еще до того, как будет добавлен оутпут **OnPressed** через **AddOutput**. Однако второй **Press** по логике должен напечатать `just pressed`. На самом деле напечатает `just activated`. Вы можете увидеть порядок вызовов с помощью консольной команды `developer 2`.
+In the sample above, the **Press** input will be triggered even before the **OnPressed** output is added via **Add Output**. However, the second **Press** should logically print `justpressed`. Actually prints `just activated`. You can see the order of calls using the console command `developer 2`.
 
 ```diff
 (19.77) input TIMON_Z1535: start_button_no.Press()
@@ -29,8 +29,8 @@ end
 + Player [1][TIMON_Z1535]	just activated	Entity [1306][func_button]
 ```
 
-Используем тот же самый пример, но заменим `Entity:Input` на `Entity:Fire`. Теперь инпуты **Press** сработают после завершения инициализации, и оутпута будет два!
-Закономерно, что оба они выведут `just activated`, ведь мы переопределили Lua функцию.
+We use the same sample, but replace `Entity:Input` with `Entity:Fire`. Now the **Press** inputs will work after initialization is completed, and there will be two outputs!
+Naturally, both of them will output `just activated`, because we have redefined the Lua function.
 
 ```diff
 (11.30) input map_logic_controller1: start_button_no.AddOutput(OnPressed map_logic_controller1:__OnPressed::0:-1)

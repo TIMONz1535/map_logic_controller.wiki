@@ -13,7 +13,7 @@ The following example will cause the game will freeze due to a recursive call th
 	button:Fire("Press") -- for test only
 ```
 Use the third argument **delay** in the `Entity:Fire` method to add a delay and safely handle such cases.
-I will clarify that the example itself does not make sense, it is only for demonstrating recursion.
+I will clarify that the sample itself does not make sense, it is only for demonstrating recursion.
 
 ```lua
 	local button = controller:GetMetaTarget("start_button_no")
