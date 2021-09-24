@@ -1,5 +1,4 @@
 This page is available in [English](Home)
-***
 
 # Предисловие
 

@@ -1,5 +1,4 @@
 Эта страница доступна на [Русском](Home-RU)
-***
 
 # Introduction
 
@@ -27,13 +26,13 @@ Technically **map_logic_controller** recognizes inputs and calls the binded Lua 
 These inputs are a callback from the outputs added using **AddOutput**.
 Outputs are added in the code via the **MetaTarget** object in the `OnMapLogicInitialized` hook.
 
-- [MetaTarget definition](MetaTarget-definition-RU)
-- [How to use MetaTarget (OnMapLogicInitialized)](How-to-use-MetaTarget-RU)
+- [MetaTarget definition](MetaTarget-definition)
+- [How to use MetaTarget (OnMapLogicInitialized)](How-to-use-MetaTarget)
 
 Additionally don't miss:
 
-- [Infinite loops](Infinite-loops-RU)
-- [Entity.Input method behavior](Entity.Input-method-behavior-RU)
+- [Infinite loops](Infinite-loops)
+- [Entity.Input method behavior](Entity.Input-method-behavior)
 
 # Console commands
 

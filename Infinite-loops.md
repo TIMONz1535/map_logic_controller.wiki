@@ -1,5 +1,4 @@
 Эта страница доступна на [Русском](Infinite-loops-RU)
-***
 
 Sometimes you may need to make a looped round-trip train, or a repeating mechanism that starts its movement again at the end of the cycle.
 The following example will cause the game will freeze due to a recursive call that falls into an infinite loop.

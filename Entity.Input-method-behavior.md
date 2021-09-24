@@ -1,5 +1,4 @@
 Эта страница доступна на [Русском](Entity.Input-method-behavior-RU)
-***
 
 I recommend using the `Entity:Fire` method in your code, instead of `Entity:Input`. Contrary to popular belief `Entity: Fire` also accepts the arguments **activator** and **caller**, and also has the argument **delay**, which is incredibly useful. The `Entity:Input` method fires the input instantly, before the controller initialization is completed, this can lead to unpredictable behavior. However, the controller itself internally uses `Entity:Input` to add outputs via `AddOutput`, this is done for compatibility, no more.
 
