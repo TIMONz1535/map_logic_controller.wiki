@@ -10,7 +10,7 @@
 Returns the **MetaTarget** struct, which represents a set of entities with the specified name.
 
 You can call this function at any time, in any code, as long as you pass the entity directly.
-Otherwise, if you use a name, you need to ensure that your code is called inside the `OnMapControllerInitialized` hook.
+Otherwise, if you use a name, you need to ensure that your code is called inside the `OnMapLogicInitialized` hook.
 
 In another way, you will need to manually create a name cache using `controller:CacheEntNames()` and then clear it with `self.cache = nil`.
 
@@ -27,9 +27,9 @@ In another way, you will need to manually create a name cache using `controller:
 # MetaTarget
 
 Объект, который олицетворяет набор энтитей с указанным именем, и предоставляет быстрый доступ.
-Эта структура хранит в себе последовательную таблицу энтитей в `obj.entities`.
-Поэтому вы можете получить энтить напрямую через `target[i]` или `target.entities[i]`,
-Если на карте нет энтитей с таким именем, то таблица пустая `#target.entities == 0`.
+Эта структура последовательно хранит в себе энтити.
+Поэтому вы можете получить энтить напрямую через `target[i]`,
+Если на карте нет энтитей с таким именем, то таблица пустая `#target == 0`.
 
 Когда мы вызываем какой-либо метод, **MetaTarget** пытается вызвать его на энтитях, которые он содержит.
 Исключение составляют числа, это получение энтити по ее порядковому номеру.

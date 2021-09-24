@@ -1,7 +1,7 @@
 Эта страница доступна на [Русском](How-to-use-MetaTarget-RU)
 ***
 
-Create a new script in the `autorun/server` folder, add the `OnMapControllerInitialized` hook.
+Create a new script in the `autorun/server` folder, add the `OnMapLogicInitialized` hook.
 In fact, this code can be run from anywhere on the **server side**.
 
 ```lua
@@ -17,7 +17,7 @@ local function Init(controller, mapName)
 	end
 	button1:Fire("Press") -- for test only
 
-	local testActivator = button1[1] -- same as button1.entities[1]
+	local testActivator = button1[1] -- the first button activates the second button
 
 	-- if entity has no name, we can pass it directly
 	local button2 = controller:GetMetaTarget(ents.GetMapCreatedEntity(2591))
@@ -27,7 +27,7 @@ local function Init(controller, mapName)
 	button2:Fire("Press", nil, 1, testActivator, testActivator) -- delay 1 sec, activator is previous button
 end
 
-hook.Add("OnMapControllerInitialized", "pb_v2_tests", Init)
+hook.Add("OnMapLogicInitialized", "pb_v2_tests", Init)
 ```
 
 This example will print
