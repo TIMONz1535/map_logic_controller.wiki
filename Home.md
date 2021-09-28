@@ -58,7 +58,7 @@ Additionally don't miss:
 
 # Security recommendations
 
-It is important to understand that I am not responsible for the scripts that people make for their maps. This entity **is not** an alternative to `lua_run`, it **does't run code** and is not created from **Hammer**. This entity is designed to give easy control over the map logic from Lua scripts, but everything that the author of the script will write lies on his conscience.
+It is important to understand that I am not responsible for the scripts that people make for their maps. This entity **is not** an alternative to `lua_run`, it **does't run code** and is not created from **Hammer**. This entity is designed to give easy control over the map logic from Lua scripts, but everything that the script author will write is on his conscience.
 
 > Не пытайтесь вшить скрипт внутрь карты или как-то спрятать его, или еще хуже обфусцировать или шифровать. Вы можете распространять свой скрипт в аддоне с картой или отдельным аддоном. В один аддон можно класть сразу множество пресетов логики, в том числе и для разных карт.
 
