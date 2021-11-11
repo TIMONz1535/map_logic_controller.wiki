@@ -36,7 +36,7 @@ local function Init(controller, mapName)
 	end
 	button1:Fire("Press") -- for test only
 
-	local testActivator = button1[1] -- the first button activates the second button
+	local testActivator = button1[1] -- direct access to the entity
 
 	-- if entity has no name, we can pass it directly
 	local button2 = controller:GetMetaTarget(ents.GetMapCreatedEntity(2591))
@@ -63,7 +63,7 @@ When we call a method, **MetaTarget** tries to call it on the entities that it c
 A numeric key is getting an entity by its ordinal number.
 
 When we try to assign a new variable to **MetaTarget**, it perceives this as an attempt to create a new output.
-Therefore, the code is `button1.Onpress = function` actually creates an output for nested entities.
+Therefore, the code is `button1.OnPressed = function` actually creates an output for nested entities.
 
 Method `button1:Fire` tells the engine to call an input, but this input will be called after the initialization.
 Therefore, it does not matter to us whether it is before or after the assignment of outputs.
