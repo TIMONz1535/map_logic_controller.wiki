@@ -16,7 +16,7 @@ button.OnPressed = function(ent, activator)
 end
 ```
 
-In the sample above, the **Press** input will be triggered even before the **OnPressed** output is added via **Add Output**. However, the second **Press** should logically print `justpressed`. Actually prints `just activated`. You can see the order of calls using the console command `developer 2`.
+In the sample above, the **Press** input will be triggered even before the **OnPressed** output is added via **Add Output**. However, the second **Press** should logically print `just pressed`. Actually prints `just activated`. You can see the order of calls using the console command `developer 2`.
 
 ```diff
 (19.77) input TIMON_Z1535: start_button_no.Press()

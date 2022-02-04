@@ -27,13 +27,13 @@ In another way, you will need to manually create a name cache using `controller:
 
 An object that represents a set of entities with the specified name, and provides quick access.
 This structure consistently stores the entity in itself.
-Therefore, you can get the entity directly via `target[i]`,
+Therefore, you can get the entity directly via `target[i]`.
 If there are no entities with this name on the map, then the table is empty `#target == 0`.
 
 When we call a method on this object, **MetaTarget** forwards this call to the nested entities, excluding numbers.
 A numeric key is getting an entity by its ordinal number.
 
-> Note that **MetaTarget** does not return the result of calling methods, because you are trying to get a value from different entities, which one should be returned? To avoid possible errors, you need to explicitly refer to the entity.
+> Note that **MetaTarget** does not return the result of calling methods, because you are trying to get a value from different entities. You need to explicitly refer to the entity `local pos = target[1]:GetPos()`.
 
 When we try to assign a new variable **MetaTarget**, it perceives this as an attempt to create a new output.
 Therefore, the code `target.OnPressed = function() end` actually creates an output for nested entities. You cannot add variables to the **MetaTarget** object without bypassing the meta, so the code `target.myVal = true` is an mistake, it will not work as you expect, but will create a non-existent output **myVal**. You can bypass the meta using `rawset`.
