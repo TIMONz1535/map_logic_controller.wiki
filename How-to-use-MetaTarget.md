@@ -7,7 +7,7 @@
 ### Arguments
 
 > **Entity** controller
-* The controller entity *map_logic_controller* that calls this hook.
+* The controller entity **map_logic_controller** that calls this hook.
 
 > **string** mapName
 * The map name for which the controller is trying to initialize the logic.

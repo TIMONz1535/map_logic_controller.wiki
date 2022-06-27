@@ -7,7 +7,7 @@ This page is available in [English](How-to-use-MetaTarget)
 ### Arguments
 
 > **Entity** controller
-* Энтить контроллера *map_logic_controller*, который вызывает этот хук.
+* Энтить контроллера **map_logic_controller**, который вызывает этот хук.
 
 > **string** mapName
 * Имя карты, для которой контроллер пытается инициализировать логику.
