@@ -36,7 +36,7 @@ Additionally don't miss:
 
 # Console commands
 
-* Console command `map_logic_reset` - Removes the old controller and creates a new one. Forces the entire map logic to be initialized again. Please don't use this too many times.
+* Console command `map_logic_reload` - Removes the old controller and creates a new one. Forces the entire map logic to be initialized again. Please don't use this too many times (see below).
 
 * Console variable `map_logic_override ""` - Overrides map name for which the controller will initialize the logic. This way, you can make several presets for one map. The value of the variable is not saved, so you need to set it when the server starts in `autoexec.cfg` or `server.cfg`.
 
@@ -46,7 +46,7 @@ Additionally don't miss:
 
 - **Do not create multiple controllers at the same time.** In any case, the code is written so that only one of them will work, but the first one will be called, and the functions will be overwritten by the last one, I can't predict how this may behave.
 
-- The controller is created at the start of the map in the `InitPostEntity` hook with name `MapLogicSpawn`, you do not need to spawn it. If you want to recreate the controller, first delete the old one, or use the console command `map_logic_reset`.
+- The controller is created when starting the map in the `InitPostEntity` hook with name `MapLogicSpawn`, and when clearing the map in the `PostCleanupMap` hook with name `MapLogicSpawn`, you do not need to spawn it. If you want to recreate the controller, first delete the old one, or use the console command `map_logic_reload`.
 
 # Useful tips for mappers
 
@@ -58,7 +58,7 @@ Additionally don't miss:
 
 # Security recommendations
 
-It is important to understand that I am not responsible for the scripts that people make for their maps. This entity **is not** an alternative to `lua_run`, it **does't run code** and is not created from **Hammer**. This entity is designed to give easy control over the map logic from Lua scripts, but everything that the script author will write is on his conscience.
+It is important to understand that I am not responsible for the scripts that people make for their maps. This entity **is not** an alternative to `lua_run`, it **does't execute code** and is not created from **Hammer**. This entity is designed to give easy control over the map logic from Lua scripts, but everything that the script author will write is on his conscience.
 
 > Do not try to embed the script in your map or hide it somehow, or even worse, obfuscate or encrypt it. You can distribute your script in an addon with a map or a separate addon. In one addon, you can put a lot of logic presets at once, including for different maps.
 
