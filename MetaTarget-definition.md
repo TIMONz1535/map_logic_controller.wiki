@@ -33,7 +33,7 @@ For a single use it is better to call `controller:GetMetaTarget(ents.FindByName(
 An object that represents a set of entities with the specified name, and provides quick access.
 This structure consistently stores the entity in itself.
 Therefore, you can get the entity directly via `target[i]`.
-If there are no entities with this name on the map, then the table is empty `#target == 0`.
+If there are no entities with this name on the map, then the table is empty `#target == 0`, and calling `IsValid(target)` will return `false`.
 
 When we call a method on this object, **MetaTarget** forwards this call to the nested entities, excluding numbers.
 A numeric key is getting an entity by its ordinal number.
@@ -68,16 +68,18 @@ You create a function, specify the variable name (key) as the output name of the
 
 ```lua
 button1.OnPressed = function(ent, activator, value)
-	-- use ent instead button1[1]
+	-- use ent instead button1 or button1[1]
 	ent:EmitSound("buttons/button24.wav")
 end
 ```
+
+> Be careful not to use the **MetaTarget** inside the output callback, this will force to call the method on all nested entities, instead of calling it for the one that fires the output.
 
 In some cases, the engine returns **activator** entity instead of **caller** entity. So for example, if you create an `OnLockedUse` output for `func_door`, then **caller** and **activator** will be a player, this will cause an error - there is no way to find which entity the player pressed. **If you need a solution to this problem, create an Issue, I can think of a workaround for this behavior.**
 
 In some cases, the **activator** will have the entity itself instead of the player. So for example, if you create an `OnOpen` or `OnClose` outputs for `func_door`, then **caller** and **activator** will be this door. Alas, I am completely powerless here.
 
-*target*.OnOutputName(**Entity** ent, **Entity** activator, **any** value)
+*MetaTarget*.OnOutputName(**Entity** ent, **Entity** activator, **any** value)
 
 ### Arguments
 

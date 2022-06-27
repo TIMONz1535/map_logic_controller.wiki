@@ -67,4 +67,4 @@ Therefore, the code is `button1.OnPressed = function` actually creates an output
 
 Method `button1:Fire` tells the engine to call an input, but this input will be called after the initialization.
 Therefore, it does not matter to us whether it is before or after the assignment of outputs.
-Please refrain from `Entity:Input` - [Entity:Input method behavior](#possibly-undefined-behavior).
+Please refrain from `Entity:Input` - [Entity.Input method behavior](Entity.Input-method-behavior).

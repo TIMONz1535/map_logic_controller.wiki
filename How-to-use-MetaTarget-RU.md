@@ -67,4 +67,4 @@ hook.Add("OnMapLogicInitialized", "pb_v2_tests", Init)
 
 Метод `button1:Fire` говорит движку вызвать инпут, однако этот инпут будет вызван после окончания инициализации.
 Поэтому нам не важно находится ли он до или после объявления оутпутов.
-Пожалуйста, воздержитесь от `Entity:Input` - [Entity:Input method behavior](#possible-undefined-behavior).
+Пожалуйста, воздержитесь от `Entity:Input` - [Entity.Input method behavior](Entity.Input-method-behavior-RU).
