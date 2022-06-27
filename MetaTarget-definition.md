@@ -6,17 +6,22 @@
 
 **MetaTarget** *controller*:GetMetaTarget(**Entity** ent)
 
-Returns the **MetaTarget** struct, which represents a set of entities with the specified name.
+**MetaTarget** *controller*:GetMetaTarget(**table** entities)
 
-You can call this function at any time, in any code, as long as you pass the entity directly.
+Returns the **MetaTarget** struct, which represents a set of entities with the specified name, or passed entities.
+
+> Note that for creating Lua outputs, the entity **targetname** doesn't matter at all.
+
+You can call this function at any time, in any code, as long as you pass an entity or a list of entities directly.
 Otherwise, if you use a name, you need to ensure that your code is called inside the `OnMapLogicInitialized` hook.
 
 In another way, you will need to manually create a name cache using `controller:CacheEntNames()` and then clear it with `controller.cache = nil`.
+For a single use it is better to call `controller:GetMetaTarget(ents.FindByName(name))`.
 
 ### Arguments
 
-> **string** name; **Entity** ent
-* The Hammer **targetname** of the entity. Also can be a **Entity** itself.
+> **string** name; **Entity** ent; **table** entities
+* The Hammer **targetname** of the entity. Also can be the **Entity** itself or a list of entities.
 
 ### Returns
 
@@ -41,10 +46,21 @@ Therefore, the code `target.OnPressed = function() end` actually creates an outp
 ### Variables
 
 > **string** *MetaTarget*.name
-* The entities name for which **MetaTarget** was created. If you use entity directly, the name can be an empty string.
+* The entities name for which **MetaTarget** was created. If you use entity directly or a list, the name can be an empty string. The name of the first entity is taken from the list.
 
 > **Entity** *MetaTarget*.controller
 * The controller entity that this **MetaTarget** belongs to.
+
+> **Entity** *MetaTarget*.nextOutputDelay
+* Sets the `delay` value for the next created output. After the output is created, it is reset to the default value `0`.
+
+> **Entity** *MetaTarget*.nextOutputRepetitions
+* Sets the `max times to fire` value for the next created output. After the output is created, it is reset to the default value `-1`.
+
+### Methods
+
+> **boolean** *MetaTarget*.IsValid()
+* Returns `true` if at least one nested entity is valid and the controller is valid. Returns `false` if there were no entities at all or all of them were removed, or the controller was removed.
 
 # Lua outputs
 
