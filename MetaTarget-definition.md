@@ -59,7 +59,7 @@ Therefore, the code `target.OnPressed = function() end` actually creates an outp
 * Sets the `delay` value for the next created output. After the output is created, it is reset to the default value `0`.
 
 > **integer** *MetaTarget*.nextOutputRepetitions
-* Sets the `max times to fire` value for the next created output. After the output is created, it is reset to the default value `-1`.
+* Sets the `max times to fire` value for the next created output. After the output is created, it is reset to the default value `-1`. The value `0` is the same as `-1`.
 
 Please refrain from using variables **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** with **MetaTarget**, as they are designed to support methods [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods) and may be removed in the future [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
 

@@ -8,6 +8,8 @@ Add a callback function to a specific output. Unlike **MetaTarget** allows you t
 
 > This method does not check if the function has already been added to this entity before, so if you add the same callback twice, it will be run twice! Make sure to add your callback only once or use  [MetaTarget](MetaTarget-definition).
 
+> If the value of **repetitions** is set to greater than 0, then the output will be removed from the engine at some point. However, the Lua function will remain in the entity.
+
 ### Arguments
 
 > **string** output
@@ -20,7 +22,7 @@ Add a callback function to a specific output. Unlike **MetaTarget** allows you t
 * Sets the `delay` value for the created output. The default value is `0`.
 
 > **integer** repetitions
-* Sets the `max times to fire` value for the created output. The default value is `-1`.
+* Sets the `max times to fire` value for the created output. The default value is `-1`. The value `0` is the same as `-1`.
 
 ### Returns
 
@@ -33,6 +35,8 @@ Add a callback function to a specific output. Unlike **MetaTarget** allows you t
 *Entity*:RemoveOutput(**string** output, **integer** id)
 
 Removes a callback previously added with `Entity:AddOutput`.
+
+> This method does not remove the output on the engine side, but only the function on the Lua side. After that, the output is silently ignored. Constantly adding and removing outputs in this way (over a hundred times) will surely cause a drop in performance. Please don't use this [too many times](https://github.com/TIMONz1535/map_logic_controller/wiki#a-few-simple-rules).
 
 ### Arguments
 

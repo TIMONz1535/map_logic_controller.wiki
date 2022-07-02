@@ -8,6 +8,8 @@ This page is available in [English](Entity.AddOutput-Entity.RemoveOutput-Entity.
 
 > Этот метод не проверяет, была ли функция уже добавлена к этому энтити ранее, поэтому, если вы добавите один и тот же обратный вызов дважды, он будет запущен дважды! Убедитесь, что вы добавили свой обратный вызов только один раз, или используйте [MetaTarget](MetaTarget-definition-RU).
 
+> Если установлено значение **repetitions** больше 0, то оутпут в какой-то момент удалиться из движка. Однако Lua функция останется в энтити.
+
 ### Arguments
 
 > **string** output
@@ -20,7 +22,7 @@ This page is available in [English](Entity.AddOutput-Entity.RemoveOutput-Entity.
 * Устанавливает значение `delay` для создаваемого оутпута. Значение по умолчанию `0`.
 
 > **integer** repetitions
-* Устанавливает значение `max times to fire` для создаваемого оутпута. Значение по умолчанию `-1`.
+* Устанавливает значение `max times to fire` для создаваемого оутпута. Значение по умолчанию `-1`. Значение `0` то же самое, что и `-1`.
 
 ### Returns
 
@@ -33,6 +35,8 @@ This page is available in [English](Entity.AddOutput-Entity.RemoveOutput-Entity.
 *Entity*:RemoveOutput(**string** output, **integer** id)
 
 Удаляет обратный вызов, ранее добавленный с помощью `Entity:AddOutput`.
+
+> Этот метод не удаляет оутпут на стороне движка, а только функцию на стороне Lua. После этого оутпут молча игнорируется. Постоянное добавление и удаление оутпутов таким образом (свыше сотни раз) наверняка вызовет падение производительности. Пожалуйста, не используйте это [слишком много раз](https://github.com/TIMONz1535/map_logic_controller/wiki#a-few-simple-rules).
 
 ### Arguments
 

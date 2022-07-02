@@ -59,7 +59,7 @@ This page is available in [English](MetaTarget-definition)
 * Устанавливает значение `delay` для следующего создаваемого оутпута. После создания оутпута сбрасывается на значение по умолчанию `0`.
 
 > **integer** *MetaTarget*.nextOutputRepetitions
-* Устанавливает значение `max times to fire` для следующего создаваемого оутпута. После создания оутпута сбрасывается на значение по умолчанию `-1`.
+* Устанавливает значение `max times to fire` для следующего создаваемого оутпута. После создания оутпута сбрасывается на значение по умолчанию `-1`. Значение `0` то же самое, что и `-1`.
 
 Пожалуйста воздержитесь от использования переменных **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** с **MetaTarget**, поскольку они предназначены для поддержки методов [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU) и могут быть удалены в будущем [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
 
