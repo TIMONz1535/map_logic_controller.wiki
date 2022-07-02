@@ -46,16 +46,21 @@ Therefore, the code `target.OnPressed = function() end` actually creates an outp
 ### Variables
 
 > **string** *MetaTarget*.name
-* The entities name for which **MetaTarget** was created. If you use entity directly or a list, the name can be an empty string. The name of the first entity is taken from the list.
+* The entities name for which **MetaTarget** was created. If you use an entity or a list, the name can be an empty string. The name of the first entity is taken from the list.
 
 > **Entity** *MetaTarget*.controller
 * The controller entity that this **MetaTarget** belongs to.
 
-> **Entity** *MetaTarget*.nextOutputDelay
-* Sets the `delay` value for the next created output. After the output is created, it is reset to the default value `0`.
+> **integer** *MetaTarget*.nextOutputId
+* Sets a unique output id, this allows you to create independent callback functions. Default is `0`. Used in [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods).
 
-> **Entity** *MetaTarget*.nextOutputRepetitions
-* Sets the `max times to fire` value for the next created output. After the output is created, it is reset to the default value `-1`.
+> **number** *MetaTarget*.nextOutputDelay
+* Sets the `delay` value for the next created output. Default is `0`. Used in [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods).
+
+> **integer** *MetaTarget*.nextOutputRepetitions
+* Sets the `max times to fire` value for the next created output. Default is `-1`. Used in [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods).
+
+> Please refrain from using variables **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** with **MetaTarget**, as they are designed to support methods [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods) and may be removed in the future [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
 
 ### Methods
 

@@ -46,16 +46,21 @@ This page is available in [English](MetaTarget-definition)
 ### Variables
 
 > **string** *MetaTarget*.name
-* Имя энтитей, для которых был создан **MetaTarget**. Если использовать энтить напрямую или список, то имя может быть пустой строкой. Из списка берется имя первой энтити.
+* Имя энтитей, для которых был создан **MetaTarget**. Если использовать энтить или список, то имя может быть пустой строкой. Из списка берется имя первой энтити.
 
 > **Entity** *MetaTarget*.controller
 * Энтить контроллера, которой принадлежит этот **MetaTarget**.
 
-> **Entity** *MetaTarget*.nextOutputDelay
-* Устанавливает значение `delay` для следующего созданного оутпута. После создания оутпута сбрасывается на значение по умолчанию `0`.
+> **integer** *MetaTarget*.nextOutputId
+* Устанавливает уникальный id оутпута, это позволяет создавать независимые функции обратного вызова. По умолчанию `0`. Используется в [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU).
 
-> **Entity** *MetaTarget*.nextOutputRepetitions
-* Устанавливает значение `max times to fire` для следующего созданного оутпута. После создания оутпута сбрасывается на значение по умолчанию `-1`.
+> **number** *MetaTarget*.nextOutputDelay
+* Устанавливает значение `delay` для следующего создаваемого оутпута. По умолчанию `0`. Используется в [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU).
+
+> **integer** *MetaTarget*.nextOutputRepetitions
+* Устанавливает значение `max times to fire` для следующего создаваемого оутпута. По умолчанию `-1`. Используется в [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU).
+
+> Пожалуйста воздержитесь от использования переменных **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** с **MetaTarget**, поскольку они предназначены для поддержки методов [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU) и могут быть удалены в будущем [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
 
 ### Methods
 
@@ -64,7 +69,7 @@ This page is available in [English](MetaTarget-definition)
 
 # Lua outputs
 
-Вы создаете функцию, в качестве названия переменной (ключа) указываете имя оутпута у энтити. Разные энтити имеют разные отупуты, вам нужно смотреть их названия на [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs#Outputs).
+Вы создаете функцию, в качестве названия переменной (ключа) указываете имя оутпута у энтити. Разные энтити имеют разные оутпуты, вам нужно смотреть их названия на [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs#Outputs).
 
 ```lua
 button1.OnPressed = function(ent, activator, value)

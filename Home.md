@@ -2,7 +2,7 @@
 
 # Introduction
 
-The engine has the feature to add outputs in runtime via the **AddOutput** input. This feature was actively used by mappers of multiplayer maps in games such as Counter-Strike: Source, Synergy, Obsidian Conflict, etc. I made similar maps for the Obsidian Conflict mod in the period of 2010-2012. With the help of **AddOutput**, it was possible to "programming" - to create gamemodes, economy, inventory on players, special NPCs, special entities. But at that time, VScript didn't even exist yet!
+The engine has the feature to add outputs in runtime via the **AddOutput** input. This feature was actively used by mappers of multiplayer maps in games such as *Counter-Strike: Source*, *Synergy*, *Obsidian Conflict*, etc. I made similar maps for the *Obsidian Conflict* mod in the period of 2010-2012. With the help of **AddOutput**, it was possible to "programming" - to create gamemodes, economy, inventory on players, special NPCs, special entities. But at that time, **VScript** didn't even exist yet!
 
 Although this system is flexible, it is very inconvenient and cumbersome. What is described above was an incredible madness of a million entities in **Hammer**, similar to the progenitor of *Blueprints From Hell*. But even now, to make a simple elevator logic with buttons, you have to create several logical entities, and then link it all together. To fix any logical error, you have to completely recompile the map.
 
@@ -42,11 +42,11 @@ Additionally don't miss:
 
 # A few simple rules
 
-- **Do not create the controller too often.** Each logic initialization adds outputs for a new controller. Outputs cannot be deleted, this is not provided by the engine. If the controller is removed, then the outputs fires into the void - there is nothing wrong with that, but I do not know how the engine will behave if there are hundreds or thousands of outputs.
+- **Do not create the controller too often.** Each logic initialization adds outputs for a new controller. Outputs cannot be removed, this is not provided by the engine [#1984](https://github.com/Facepunch/garrysmod-requests/issues/1984). If the controller is removed, then the outputs fires into the void - there is nothing wrong with that, but I do not know how the engine will behave if there are hundreds or thousands of outputs.
 
 - **Do not create multiple controllers at the same time.** In any case, the code is written so that only one of them will work, but the first one will be called, and the functions will be overwritten by the last one, I can't predict how this may behave.
 
-- The controller is created when starting the map in the `InitPostEntity` hook with name `MapLogicSpawn`, and when clearing the map in the `PostCleanupMap` hook with name `MapLogicSpawn`, you do not need to spawn it. If you want to recreate the controller, first delete the old one, or use the console command `map_logic_reload`.
+- The controller is created when starting the map in the `InitPostEntity` hook with name `MapLogicSpawn`, and when clearing the map in the `PostCleanupMap` hook with name `MapLogicSpawn`, you do not need to spawn it. If you want to recreate the controller, first remove the old one, or use the console command `map_logic_reload`.
 
 # Useful tips for mappers
 
@@ -68,7 +68,7 @@ On Lua you can do anything, starting from simple prank, ending with major securi
 
 In general, with this addon, you can easily create logical things that are too cumbersome in **Hammer**. Elevator from *func_tracktrain* for 5 floors? Easy! As usual, create an elevator, its path from *path_track*, 5 buttons in the elevator and each on the floor. Give them all a name, you don't need anything else in **Hammer**. Now just get these entities in the code, and write all logic in Lua - add the necessary outputs and call the inputs via `Entity:Fire` to open the doors and start/stop the elevator. You don't even need to setup the sounds in **Hammer**, because they can be played directly from Lua!
 
-For an RP maps, you can, for example, add buttons for certain jobs. You can setup the logic for different gamemodes, events, weathers or seasons, and switch them using `map_logic_override`. In theory you can change or fix the logic on all current maps if you rename all the necessary entities. However, this will not work on outputs with **targetname** `!activator`, `!caller`, `!self`, `!player`. **Unfortunately, there is no way to delete an already added output from the entity. Alternatively, you can mute them all via `GM:AcceptInput`.**
+For an RP maps, you can, for example, add buttons for certain jobs. You can setup the logic for different gamemodes, events, weathers or seasons, and switch them using `map_logic_override`. In theory you can change or fix the logic on all current maps if you rename all the necessary entities. However, this will not work on outputs with **targetname** `!activator`, `!caller`, `!self`, `!player`. **Unfortunately, there is no way to remove an already added output from the entity [#1984](https://github.com/Facepunch/garrysmod-requests/issues/1984). Alternatively, you can mute them all via `GM:AcceptInput`.**
 
 For **gamemode** specific maps, you can do things like repairing mechanisms, interactive start of the generator in zombie-modes, electronic combination locks. You can, for example, give the opportunity to break the elevator, and then fix it, or disable certain floors. All this is impossible in **Hammer**, but in your scripts you can control it as you like, any bug can always be fixed.
 
