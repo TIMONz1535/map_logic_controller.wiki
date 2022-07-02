@@ -18,6 +18,7 @@ Always check `mapName` to prevent your script create script errors on other maps
 
 The `mapName` may differ from the actual current map name if you set the console variable `map_logic_override`.
 
+
 # Simple test
 
 Create a new script in the `autorun/server` folder, add the `OnMapLogicInitialized` hook.

@@ -28,6 +28,7 @@ This page is available in [English](MetaTarget-definition)
 > **MetaTarget**
 * Последовательная таблица всех найденных энтитей. Таблица имеет определенную мету.
 
+
 # MetaTarget
 
 Объект, который олицетворяет набор энтитей с указанным именем, и предоставляет быстрый доступ.
@@ -52,24 +53,25 @@ This page is available in [English](MetaTarget-definition)
 * Энтить контроллера, которой принадлежит этот **MetaTarget**.
 
 > **integer** *MetaTarget*.nextOutputId
-* Устанавливает уникальный id оутпута, это позволяет создавать независимые функции обратного вызова. По умолчанию `0`. Используется в [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU).
+* Устанавливает уникальный id оутпута, это позволяет создавать независимые функции обратного вызова. После создания оутпута сбрасывается на значение по умолчанию `0`.
 
 > **number** *MetaTarget*.nextOutputDelay
-* Устанавливает значение `delay` для следующего создаваемого оутпута. По умолчанию `0`. Используется в [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU).
+* Устанавливает значение `delay` для следующего создаваемого оутпута. После создания оутпута сбрасывается на значение по умолчанию `0`.
 
 > **integer** *MetaTarget*.nextOutputRepetitions
-* Устанавливает значение `max times to fire` для следующего создаваемого оутпута. По умолчанию `-1`. Используется в [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU).
+* Устанавливает значение `max times to fire` для следующего создаваемого оутпута. После создания оутпута сбрасывается на значение по умолчанию `-1`.
 
-> Пожалуйста воздержитесь от использования переменных **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** с **MetaTarget**, поскольку они предназначены для поддержки методов [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU) и могут быть удалены в будущем [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
+Пожалуйста воздержитесь от использования переменных **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** с **MetaTarget**, поскольку они предназначены для поддержки методов [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU) и могут быть удалены в будущем [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
 
 ### Methods
 
 > **boolean** *MetaTarget*.IsValid()
 * Вернет `true` если хоть одна вложенная энтить валидна и валиден контроллер. Вернет `false`, если энтитей не было совсем или все они были удалены, либо удален контроллер.
 
+
 # Lua outputs
 
-Вы создаете функцию, в качестве названия переменной (ключа) указываете имя оутпута у энтити. Разные энтити имеют разные оутпуты, вам нужно смотреть их названия на [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs#Outputs).
+Вы создаете функцию, в качестве названия переменной (ключа) указываете имя оутпута у энтити. Разные энтити имеют разные оутпуты, вам нужно смотреть названия оутпутов на [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs#Outputs).
 
 ```lua
 button1.OnPressed = function(ent, activator, value)

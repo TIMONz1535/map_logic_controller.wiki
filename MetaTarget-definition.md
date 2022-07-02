@@ -28,6 +28,7 @@ For a single use it is better to call `controller:GetMetaTarget(ents.FindByName(
 > **MetaTarget**
 * A sequential table of all found entities. The table has specific meta.
 
+
 # MetaTarget
 
 An object that represents a set of entities with the specified name, and provides quick access.
@@ -52,24 +53,25 @@ Therefore, the code `target.OnPressed = function() end` actually creates an outp
 * The controller entity that this **MetaTarget** belongs to.
 
 > **integer** *MetaTarget*.nextOutputId
-* Sets a unique output id, this allows you to create independent callback functions. Default is `0`. Used in [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods).
+* Sets a unique output id, this allows you to create independent callback functions. After the output is created, it is reset to the default value `0`.
 
 > **number** *MetaTarget*.nextOutputDelay
-* Sets the `delay` value for the next created output. Default is `0`. Used in [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods).
+* Sets the `delay` value for the next created output. After the output is created, it is reset to the default value `0`.
 
 > **integer** *MetaTarget*.nextOutputRepetitions
-* Sets the `max times to fire` value for the next created output. Default is `-1`. Used in [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods).
+* Sets the `max times to fire` value for the next created output. After the output is created, it is reset to the default value `-1`.
 
-> Please refrain from using variables **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** with **MetaTarget**, as they are designed to support methods [Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods) and may be removed in the future [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
+Please refrain from using variables **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** with **MetaTarget**, as they are designed to support methods [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods) and may be removed in the future [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
 
 ### Methods
 
 > **boolean** *MetaTarget*.IsValid()
 * Returns `true` if at least one nested entity is valid and the controller is valid. Returns `false` if there were no entities at all or all of them were removed, or the controller was removed.
 
+
 # Lua outputs
 
-You create a function, specify the variable name (key) as the output name of the entity. Different entities have different outputs, you need to look at their names on the [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs#Outputs).
+You create a function, specify the variable name (key) as the output name of the entity. Different entities have different outputs, you need to look at output names on the [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs#Outputs).
 
 ```lua
 button1.OnPressed = function(ent, activator, value)

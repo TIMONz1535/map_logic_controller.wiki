@@ -8,6 +8,7 @@ Although this system is flexible, it is very inconvenient and cumbersome. What i
 
 At some point, I got tired of this, I decided to remove all the logic from **Hammer** and move it to Lua, so that we wouldn't have to recompile the map for the one button. Or another lame option is to create your own scripted entity of buttons/doors/elevators.
 
+
 # Basic knowledge
 
 **Map Logic Controller** (short `MapLogic`) allows you to setup the Inputs/Outputs logic on map from Lua.
@@ -34,11 +35,13 @@ Additionally don't miss:
 - [Infinite loops](Infinite-loops)
 - [Entity.Input method behavior](Entity.Input-method-behavior)
 
+
 # Console commands
 
 * Console command `map_logic_reload` - Removes the old controller and creates a new one. Forces the entire map logic to be initialized again. Please don't use this too many times (see below).
 
 * Console variable `map_logic_override ""` - Overrides map name for which the controller will initialize the logic. This way, you can make several presets for one map. The value of the variable is not saved, so you need to set it when the server starts in `autoexec.cfg` or `server.cfg`.
+
 
 # A few simple rules
 
@@ -48,6 +51,7 @@ Additionally don't miss:
 
 - The controller is created when starting the map in the `InitPostEntity` hook with name `MapLogicSpawn`, and when clearing the map in the `PostCleanupMap` hook with name `MapLogicSpawn`, you do not need to spawn it. If you want to recreate the controller, first remove the old one, or use the console command `map_logic_reload`.
 
+
 # Useful tips for mappers
 
 * Unlock all elevator doors in **Hammer** to avoid writing extra code.
@@ -56,6 +60,7 @@ Additionally don't miss:
 
 * Repeat the elevator path from *path_track* to the ring for autorefresh. Otherwise, your elevator may get stuck.
 
+
 # Security recommendations
 
 It is important to understand that I am not responsible for the scripts that people make for their maps. This entity **is not** an alternative to `lua_run`, it **does't execute code** and is not created from **Hammer**. This entity is designed to give easy control over the map logic from Lua scripts, but everything that the script author will write is on his conscience.
@@ -63,6 +68,7 @@ It is important to understand that I am not responsible for the scripts that peo
 > Do not try to embed the script in your map or hide it somehow, or even worse, obfuscate or encrypt it. You can distribute your script in an addon with a map or a separate addon. In one addon, you can put a lot of logic presets at once, including for different maps.
 
 On Lua you can do anything, starting from simple prank, ending with major security things. Do not try to create secret buttons that give some goods or admin-access to player. This is similar to what if you used `lua_run` for fun, don't do that! **Please note that it is bad form to check access to secret rooms by SteamID. Please do not kick or ban players on your maps, this is a very bad thing.**
+
 
 # Use cases
 

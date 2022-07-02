@@ -18,6 +18,7 @@ This page is available in [English](How-to-use-MetaTarget)
 
 `mapName` может отличатся от реального имени текущей карты, если вы установили консольную переменную `map_logic_override`.
 
+
 # Simple test
 
 Создайте новый скрипт в папке `autorun/server`, добавьте хук `OnMapLogicInitialized`.
