@@ -74,7 +74,7 @@ Please refrain from using variables **nextOutputId**, **nextOutputDelay**, **nex
 You create a function, specify the variable name (key) as the output name of the entity. Different entities have different outputs, you need to look at output names on the [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs#Outputs).
 
 ```lua
-button1.OnPressed = function(ent, activator, value)
+button1.OnPressed = function(ent, activator, caller, value)
 	-- use ent instead button1 or button1[1]
 	ent:EmitSound("buttons/button24.wav")
 end
@@ -82,19 +82,22 @@ end
 
 > Be careful not to use the **MetaTarget** inside the output callback, this will force to call the method on all nested entities, instead of calling it for the one that fires the output.
 
-In some cases, the engine returns **activator** entity instead of **caller** entity. So for example, if you create an `OnLockedUse` output for `func_door`, then **caller** and **activator** will be a player, this will cause an error - there is no way to find which entity the player pressed. **If you need a solution to this problem, create an Issue, I can think of a workaround for this behavior.**
+In most cases, **caller** is the entity **ent** itself, but individual outputs can override it. See [Keywords](https://developer.valvesoftware.com/wiki/Targetname#Keywords) notes and special cases. So for example, if you create an `OnLockedUse` output for `func_door`, then **activator** and **caller** will be a player.
 
-In some cases, the **activator** will have the entity itself instead of the player. So for example, if you create an `OnOpen` or `OnClose` outputs for `func_door`, then **caller** and **activator** will be this door. Alas, I am completely powerless here.
+Some entities works incorrectly with outputs, and instead of the player **activator** will entity **ent** itself. So for example, if you create an `OnOpen` or `OnClose` outputs for `func_door`, then **activator** and **caller** will be this door. This is an engine error.
 
-*MetaTarget*.OnOutputName(**Entity** ent, **Entity** activator, **any** value)
+*MetaTarget*.OnOutputName(**Entity** ent, **Entity** activator, **Entity** caller, **any** value)
 
 ### Arguments
 
 > **Entity** ent
-* The **caller** entity, on which this output was triggered. Since there can be several entities with the same name, the function will be one for all, so you need to use this variable to access the entity itself.
+* The entity on which this output is was fired. Since there can be several nested entities, you need to use this variable to access the entity directly.
 
 > **Entity** activator
-* The entity that started the events sequence. If the button was pressed by a player, then the player will be here. If you manually started `button1:Fire("Press")` and didn't pass the **activator** argument, then there will be **NULL**. In some cases, the engine may return the same entity as **ent**.
+* The entity that started the events sequence. If the button was pressed by a player, then the player will be here. If you manually started `button1:Fire("Press")` and didn't pass the **activator** argument, then there will be **NULL**.
+
+> **Entity** activator
+* The entity that directly fires the output. For example, the button that was pressed.
 
 > **any** value
-* If the output has a generated parameter, this value is passed here as **string**, **number** or **boolean**. In all other cases, it will be **nil**.
+* If the output has a generated parameter, this value is passed here as **string**, **number** or **boolean**. For example, `momentary_rot_button > Position` or `math_counter > OutValue`. In all other cases, it will be **nil**.
