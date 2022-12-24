@@ -53,7 +53,7 @@ Therefore, the code `target.OnPressed = function() end` actually creates an outp
 * The controller entity that this **MetaTarget** belongs to.
 
 > **integer** *MetaTarget*.nextOutputId
-* Sets a unique output id, this allows you to create independent callback functions. After the output is created, it is reset to the default value `0`.
+* Sets a unique output id, this allows you to create independent callback functions. After the output is created, it is reset to the default value `1`.
 
 > **number** *MetaTarget*.nextOutputDelay
 * Sets the `delay` value for the next created output. After the output is created, it is reset to the default value `0`.
@@ -61,7 +61,7 @@ Therefore, the code `target.OnPressed = function() end` actually creates an outp
 > **integer** *MetaTarget*.nextOutputRepetitions
 * Sets the `max times to fire` value for the next created output. After the output is created, it is reset to the default value `-1`. The value `0` is the same as `-1`.
 
-Please refrain from using variables **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** with **MetaTarget**, as they are designed to support methods [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods) and may be removed in the future [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
+Please refrain from using variables **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** with **MetaTarget**, as they are designed to support methods [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods).
 
 ### Methods
 

@@ -11,7 +11,7 @@ At some point, I got tired of this, I decided to remove all the logic from **Ham
 
 # Basic knowledge
 
-**Map Logic Controller** (short `MapLogic`) allows you to setup the Inputs/Outputs logic on map from Lua.
+**Map Logic Controller** (`MapLogic`) allows you to setup the Inputs/Outputs logic on map from Lua.
 If you don't understand what I'm talking about, please refer to the official documentation [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs).
 
 The controller uses **AddOutput** to add new outputs to entities:
@@ -65,7 +65,7 @@ Additionally don't miss:
 
 It is important to understand that I am not responsible for the scripts that people make for their maps. This entity **is not** an alternative to `lua_run`, it **does't execute code** and is not created from **Hammer**. This entity is designed to give easy control over the map logic from Lua scripts, but everything that the script author will write is on his conscience.
 
-> Do not try to embed the script in your map or hide it somehow, or even worse, obfuscate or encrypt it. You can distribute your script in an addon with a map or a separate addon. In one addon, you can put a lot of logic presets at once, including for different maps.
+> Do not try to embed the script in your map or hide it somehow, or even worse, obfuscate/encrypt it. You can distribute your script in an addon with a map or a separate addon. In one addon, you can put a lot of logic presets at once, including for different maps.
 
 On Lua you can do anything, starting from simple prank, ending with major security things. Do not try to create secret buttons that give some goods or admin-access to player. This is similar to what if you used `lua_run` for fun, don't do that! **Please note that it is bad form to check access to secret rooms by SteamID. Please do not kick or ban players on your maps, this is a very bad thing.**
 

@@ -53,7 +53,7 @@ This page is available in [English](MetaTarget-definition)
 * Энтить контроллера, которой принадлежит этот **MetaTarget**.
 
 > **integer** *MetaTarget*.nextOutputId
-* Устанавливает уникальный id оутпута, это позволяет создавать независимые функции обратного вызова. После создания оутпута сбрасывается на значение по умолчанию `0`.
+* Устанавливает уникальный id оутпута, это позволяет создавать независимые функции обратного вызова. После создания оутпута сбрасывается на значение по умолчанию `1`.
 
 > **number** *MetaTarget*.nextOutputDelay
 * Устанавливает значение `delay` для следующего создаваемого оутпута. После создания оутпута сбрасывается на значение по умолчанию `0`.
@@ -61,7 +61,7 @@ This page is available in [English](MetaTarget-definition)
 > **integer** *MetaTarget*.nextOutputRepetitions
 * Устанавливает значение `max times to fire` для следующего создаваемого оутпута. После создания оутпута сбрасывается на значение по умолчанию `-1`. Значение `0` то же самое, что и `-1`.
 
-Пожалуйста воздержитесь от использования переменных **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** с **MetaTarget**, поскольку они предназначены для поддержки методов [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU) и могут быть удалены в будущем [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911).
+Пожалуйста воздержитесь от использования переменных **nextOutputId**, **nextOutputDelay**, **nextOutputRepetitions** с **MetaTarget**, поскольку они предназначены для поддержки методов [Entity.AddOutput Entity.RemoveOutput Entity.GetOutputs methods](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU).
 
 ### Methods
 

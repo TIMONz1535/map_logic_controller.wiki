@@ -1,5 +1,7 @@
 Эта страница доступна на [Русском](Entity.AddOutput-Entity.RemoveOutput-Entity.GetOutputs-methods-RU)
 
+Discussion: [#1911](https://github.com/Facepunch/garrysmod-requests/issues/1911), [#2](https://github.com/TIMONz1535/map_logic_controller/issues/2), [#1984](https://github.com/Facepunch/garrysmod-requests/issues/1984), [#1984 (comment)](https://github.com/Facepunch/garrysmod-requests/issues/1984#issuecomment-1172928433).
+
 # AddOutput
 
 **integer** *Entity*:AddOutput(**string** output, **function** callback, **number** delay, **integer** repetitions)
