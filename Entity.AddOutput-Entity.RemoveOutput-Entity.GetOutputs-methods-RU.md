@@ -70,9 +70,9 @@ This page is available in [English](Entity.AddOutput-Entity.RemoveOutput-Entity.
 
 callback(**Entity** ent, **Entity** activator, **Entity** caller, **any** value)
 
-В большинстве случаев **caller** является самой энтитью **ent**, но отдельные оутпуты могут переопределять ее. См. [Keywords](https://developer.valvesoftware.com/wiki/Targetname#Keywords) примечания и особые случаи. Так например если вы для `func_door` создадите оутпут `OnLockedUse`, то **activator** и **caller** будет игрок.
+В большинстве случаев **caller** является самой энтитью **ent**, но отдельные оутпуты могут переопределять ее. См. [Keywords](https://developer.valvesoftware.com/wiki/Targetname#Keywords) примечания и особые случаи. Так, например, если вы создадите оутпут `OnLockedUse` для `func_door`, то **activator** и **caller** будет игрок.
 
-Некоторые энтити неправильно работают с оутпутами, и вместо игрока **activator** будет сама энтить **ent**. Так например если вы для `func_door` создадите оутпут `OnOpen` или `OnClose`, то **activator** и **caller** будет эта дверь. Это ошибка движка.
+Некоторые энтити неправильно работают с оутпутами, и вместо игрока **activator** будет сама энтить **ent**. Так, например, если вы создадите оутпут `OnOpen` или `OnClose` для `func_door`, то **activator** и **caller** будет эта дверь. Это ошибка движка.
 
 ### Arguments
 
