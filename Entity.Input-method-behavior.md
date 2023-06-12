@@ -1,6 +1,6 @@
 Эта страница доступна на [Русском](Entity.Input-method-behavior-RU)
 
-I recommend using the `Entity:Fire` method in your code, instead of `Entity:Input`. Contrary to popular belief `Entity:Fire` also accepts the arguments **activator** and **caller**, and also has the argument **delay**, which is incredibly useful. The `Entity:Input` method fires the input instantly, before the controller initialization is completed, this can lead to unpredictable behavior. However, the controller itself internally uses `Entity:Input` to add outputs via `AddOutput`, this is done for compatibility, no more.
+I recommend using the `Entity:Fire` method in your code, instead of `Entity:Input`. Contrary to popular belief `Entity:Fire` also accepts the arguments **activator** and **caller**, and also has the argument **delay**, which is incredibly useful. The `Entity:Input` method fires the input instantly, before the controller initialization is completed, this can lead to unpredictable behavior. However, the controller itself internally uses `Entity:Input` to add outputs via **AddOutput** input, this is done for compatibility, no more.
 
 ```lua
 local button = controller:GetMetaTarget("start_button_no")
@@ -16,7 +16,7 @@ button.OnPressed = function(ent, activator)
 end
 ```
 
-In the sample above, the **Press** input will be triggered even before the **OnPressed** output is added via **Add Output**. However, the second **Press** should logically print `just pressed`. Actually prints `just activated`. You can see the order of calls using the console command `developer 2`.
+In the sample above, the **Press** input will be triggered even before the **OnPressed** output is added via **AddOutput**. However, the second **Press** should logically print `just pressed`. Actually prints `just activated`. You can see the order of calls using the console command `developer 2`.
 
 ```diff
 (19.77) input TIMON_Z1535: start_button_no.Press()

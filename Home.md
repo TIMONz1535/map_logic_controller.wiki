@@ -14,7 +14,7 @@ At some point, I got tired of this, I decided to remove all the logic from **Ham
 **Map Logic Controller** (`MapLogic`) allows you to setup the Inputs/Outputs logic on map from Lua.
 If you don't understand what I'm talking about, please refer to the official documentation [Valve Developer Wiki](https://developer.valvesoftware.com/wiki/Inputs_and_Outputs).
 
-The controller uses **AddOutput** to add new outputs to entities:
+The controller uses **AddOutput** input to add new outputs to entities:
 https://developer.valvesoftware.com/wiki/AddOutput
 
 To catch these outputs in Lua, the controller uses the method `ENTITY:AcceptInput`:
